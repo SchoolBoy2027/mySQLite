@@ -1,6 +1,84 @@
+
+
+
+
+## Expo Router File and Directory Conventions
+
+Expo Router uses file-based routing, where the files and directory
+structure within the `app/` directory define the application's
+navigation structure.
+
+Unlike traditional React Navigation, routes are automatically
+discovered based on framework-defined naming conventions.
+
+### Reserved File and Directory Names
+
+| Name | Description |
+|---|---|
+| `index.tsx` | Default route within a directory. |
+| `_layout.tsx` | Defines the navigation layout for a directory. The root layout also serves as the application initialization point. |
+| `+not-found.tsx` | Fallback screen displayed when a requested route does not exist. |
+| `+html.tsx` | Defines the custom HTML document structure for web applications. |
+| `+native-intent.tsx` | Handles and redirects incoming native application links. |
+| `[id].tsx` | Defines a dynamic route containing a navigation parameter. |
+| `(tabs)/` | Defines a route group without adding a segment to the URL. |
+
+### Special File Naming
+
+Files beginning with the `+` prefix provide special functionality
+recognized by Expo Router.
+
+For example, `+not-found.tsx` is automatically recognized as the
+fallback screen for unmatched navigation routes.
+
+Renaming this file to `not_found.tsx` or `NotFound.tsx` removes
+its special behavior and causes it to be treated as a conventional
+navigation route.
+
+Reserved filenames should not be changed to accommodate individual
+developer naming preferences.
+
+### Application Directory Organization
+
+The `app/` directory should contain only application screens,
+navigation layouts, and special Expo Router files.
+
+Non-navigation files should reside outside the `app/` directory
+to prevent Expo Router from interpreting them as application routes.
+
+Recommended project structure:
+
+| Directory | Responsibility |
+|---|---|
+| `app/` | Application screens and navigation layouts. |
+| `api/` | Application-specific data access operations. |
+| `Model/` | Data structures and interfaces. |
+| `lib/` | Reusable, application-independent libraries. |
+| `components/` | Reusable user interface components. |
+| `testdata/` | Sample data for application testing. |
+| `assets/` | Images, fonts, and other application resources. |
+
+This separation promotes maintainability, reusability, and
+separation of responsibilities while preventing unintended
+navigation routes.
+
+### Reference
+
+[Expo Router Documentation](https://docs.expo.dev/router/introduction/)
+
+
+
+
 # Welcome to your Expo app 👋
 
 This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+
+npx expo install @expo/vector-icons
+import FontAwesome from "@expo/vector-icons/FontAwesome";
+
+
+npx expo install expo-sqlite
+import { useSQLiteContext } from "expo-sqlite";  
 
 ## Get started
 
