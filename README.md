@@ -1,5 +1,51 @@
 
+# MyAppSQLite Overview
 
+MyAppSQLite is an Expo React Native application developed
+to demonstrate local database management using SQLite
+and TypeScript.  
+
+Styling is based on Crimson and Creme colors of OU.  
+
+The primary focus of this project is the development of
+**DbWrapSqlLite.ts**, a reusable, application-independent
+database wrapper that simplifies SQLite database operations.
+
+The application serves as a functional demonstration
+and testing environment for the database wrapper.
+
+## DbWrapSqlLite.ts
+
+The DbWrapSqlLite class provides a centralized interface
+between application-specific APIs and the underlying
+SQLite database engine.
+
+### Design Objectives
+
+- Simplify SQLite database operations.
+- Centralize database initialization and access.
+- Support standard CRUD operations.
+- Support parameterized SQL queries.
+- Separate database operations from the user interface.
+- Minimize application dependency on the database engine.
+- Provide a reusable library for future applications.
+
+## Application Architecture
+
+
+React Native Screens
+        |
+        v
+Application API (UserApi)
+        |
+        v
+DbWrapSqlLite.ts
+        |
+        v
+Expo SQLite
+        |
+        v
+Local SQLite Database
 
 
 ## Expo Router File and Directory Conventions
@@ -69,7 +115,9 @@ navigation routes.
 
 
 
-# Welcome to your Expo app 👋
+
+
+# Welcome to your Expo app 👋  
 
 This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
 
